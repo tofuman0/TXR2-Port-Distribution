@@ -114,64 +114,43 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.291**
-Build revision: `1da5070bf0b801549bc6299bdcd7c00657f2254a`.
+Version **2026.0.6.292**
+Build revision: `b1e7ad0e2ee13d76dd1e641a20622b212d959b4e`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.291-Windows-x64.zip](downloads/txr2-2026.0.6.291-Windows-x64.zip) | `2bc59fa8d9c93efd7f83b5815b6ef3d2e6ebdcb794d76107cf9efad3d8dba144` |
-| Linux x64 | [txr2-2026.0.6.291-Linux-x64.zip](downloads/txr2-2026.0.6.291-Linux-x64.zip) | `6c63014eb20096b5ba567f15852c56d55d0dc85ff3cd1ee2148d184fed4e7a81` |
+| Windows x64 | [txr2-2026.0.6.292-Windows-x64.zip](downloads/txr2-2026.0.6.292-Windows-x64.zip) | `f11b1d916bff9dd315385f04df2448a03fa5b7e30c642454498c1f3256abe495` |
+| Linux x64 | [txr2-2026.0.6.292-Linux-x64.zip](downloads/txr2-2026.0.6.292-Linux-x64.zip) | `5b2bb0b7e81490df66d2c61853192b788a129fdbfb3dedee9a94dd8489af97d3` |
 
 ## This build
 
-Changes since **2026.0.6.288**, including updates previously published in 6.289 and 6.290.
+Changes since 2026.0.6.291. This remains a 0.6 development build.
 
-### Achievements
+- Recovered parts-store preview camera poses and the original orbit height cycle.
+- Corrected tuning pointers and widescreen Quest challenge/rejection text placement.
+- Reduced the CPU cost of drawing unrotated centred HUD sprites.
+- Added mouse cursor hiding after three idle seconds over the focused game window; movement, leaving the window and focus loss restore it.
+- Adjusted plate visibility and added cached traffic plate geometry across body LODs.
 
-- Added the achievement system with 60 achievements, progress bars, secrets, unlock dates and individual antialiased icons.
-- Added independent authenticated profile storage, save ownership checks, backups and cheat eligibility checks.
-- Added the achievement overlay, Default/Name/Unlock Date sorting, and locked-first default ordering.
-- Added animated unlock notifications using Sound Test SFX 14 with a 25% volume boost, respecting master volume and mute.
-- Clean completed Quest battles now confirm achievements immediately.
-- Opening achievements lowers music to 25% and pauses gameplay SFX.
-- Improved text sizing, descriptions, spacing, icon presentation and panel layout.
-- Added stock-car wins, racing earnings, battle challenges, team and Wanderer milestones, car mileage through 5,000 km, and more. Team milestones retain every distinct member and leader defeated across Keep Garage on the same save.
+### Known limits
 
-### Gameplay and saves
+Rear traffic plates still disappear at distance in the user's tests, including
+model 132. The latest plate changes are experimental and are not a verified
+visual fix. Investigation is deferred at the user's request. Rival rear plate
+disappearance also remains visually unresolved. The normal-car path retains
+original plate rules with twice the rear distance cutoff.
 
-- Added an independent autosave checkpoint after winning a Quest battle.
-- Added a bindable horn (H / LB / L1), including recording and playback in replays.
-- Implemented original vibration patterns through both controller motors, respecting the vibration setting.
-- Odometer and trip now follow the selected miles/kilometres setting.
-- Improved save-name entry and editing.
-- Corrected save-card day statistics and warning positioning.
+Full Quest playthrough, native Linux hardware/controller/audio coverage and
+representative performance qualification remain open. WSL/software Vulkan checks do not establish native Linux hardware or gameplay qualification.
 
-### Quest and traffic
+### Package qualification
 
-- Fixed terminal-exit detection while preserving driving through the exit fade.
-- Added recovery for the missing selected-road closure error and recovered additional junction-closure status handling.
-- Corrected C1 fork lane requests and added rival merge yielding.
-- Restored original wrong-way automatic takeover behaviour.
-- Added course-texture refreshes after Quest replays to mitigate intermittent texture corruption.
+Build revision: `b1e7ad0e2ee13d76dd1e641a20622b212d959b4e`. Both extracted Release ZIPs passed archive audits, platform smoke and normal intro-to-title startup with `1ST_READ.BIN` and `IP.BIN` absent. Windows executable metadata and the captured authored startup splash show 2026.0.6.292; the Linux embedded version was checked. Linux game/extractor executable bits and OpenSSL 3 linkage were verified. Both extractor bundles match upstream v0.1.0 archive hashes. Linux checks used WSL, software Vulkan, Xvfb and dummy audio. Garage/gameplay screenshots are retained from the previous distribution; startup was recaptured.
 
-### Quick Race
-
-- Fixed yellow-barrier collisions.
-- Added direct Next Round continuation.
-- Preserved SP between rounds and extended the displayed round count to 999.
-
-### Options, presentation and builds
-
-- Added VSync and frame-rate limit options, with frame-pacing adjustments.
-- Applied custom HUD colours consistently to battle frames and SP displays.
-- Added all 192 game SFX to Sound Test, numbered 1–192.
-- Improved Sound Config sizing and scrollbar spacing.
-- Reduced embedded shader size in Release executables.
-- Made development checks opt-in and consolidated test runners/output.
-
-### Known limitations
-
-The replay texture mitigation needs longer gameplay confirmation; the underlying intermittent corruption is not proven resolved. Rival catch-up investigation remains open. Physical controller vibration and full normal-play coverage remain unverified. Linux WSL/software-renderer checks do not establish native Linux hardware, audio/controller or performance qualification.
+| Platform | Bytes | SHA-256 |
+| --- | --- | --- |
+| Windows x64 | 27778725 | `f11b1d916bff9dd315385f04df2448a03fa5b7e30c642454498c1f3256abe495` |
+| Linux x64 | 30569298 | `5b2bb0b7e81490df66d2c61853192b788a129fdbfb3dedee9a94dd8489af97d3` |
 
 ### Package verification
 
