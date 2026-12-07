@@ -114,47 +114,44 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.292**
-Build revision: `b1e7ad0e2ee13d76dd1e641a20622b212d959b4e`.
+Version **2026.0.6.307**
+Build revision: `04abc278def4388663998b7e72b1bef6f269f4e5`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.292-Windows-x64.zip](downloads/txr2-2026.0.6.292-Windows-x64.zip) | `f11b1d916bff9dd315385f04df2448a03fa5b7e30c642454498c1f3256abe495` |
-| Linux x64 | [txr2-2026.0.6.292-Linux-x64.zip](downloads/txr2-2026.0.6.292-Linux-x64.zip) | `5b2bb0b7e81490df66d2c61853192b788a129fdbfb3dedee9a94dd8489af97d3` |
+| Windows x64 | [txr2-2026.0.6.307-Windows-x64.zip](downloads/txr2-2026.0.6.307-Windows-x64.zip) | `55a74c9dc9a51509e6d65f2591a366f132276a5a727476ad0f03a182d2f538b4` |
+| Linux x64 | [txr2-2026.0.6.307-Linux-x64.zip](downloads/txr2-2026.0.6.307-Linux-x64.zip) | `c349cea3e69cbf8bdd01bbd832937081bd3cf22f44ae458b5e24c1a0dfd99b35` |
 
 ## This build
 
-Changes since 2026.0.6.291. This remains a 0.6 development build.
+Changes since 2026.0.6.292. This is a 0.6 development build.
 
-- Recovered parts-store preview camera poses and the original orbit height cycle.
-- Corrected tuning pointers and widescreen Quest challenge/rejection text placement.
-- Reduced the CPU cost of drawing unrotated centred HUD sprites.
-- Added mouse cursor hiding after three idle seconds over the focused game window; movement, leaving the window and focus loss restore it.
-- Adjusted plate visibility and added cached traffic plate geometry across body LODs.
+- Parking Area challenges now include Speed Gates, Endurance and Tofuman's Wangan sprint. The PA shop offers temporary fuel and tyre upgrades and expandable garage storage.
+- The Daikoku workshop opens after a combined Endurance podium. Engine swaps fit an owned donor's engine and gearing to the car you're driving, with donor-based Parts Store upgrades after installation.
+- Endurance supports team lineups and larger fields, with lap markers, position and race placings. A C1 win and a Wangan straight win qualify the combined circuits.
+- Improved tunnel reflections and snowy road material variation, rival challenge decline, HUD alignment and menu artwork filtering.
+- Ordinary replays support switching between the recorded player and rival with Left/Right when an opponent is identified, and cycling the camera with Y.
 
 ### Known limits
 
-Rear traffic plates still disappear at distance in the user's tests, including
-model 132. The latest plate changes are experimental and are not a verified
-visual fix. Investigation is deferred at the user's request. Rival rear plate
-disappearance also remains visually unresolved. The normal-car path retains
-original plate rules with twice the rear distance cutoff.
-
-Full Quest playthrough, native Linux hardware/controller/audio coverage and
-representative performance qualification remain open. WSL/software Vulkan checks do not establish native Linux hardware or gameplay qualification.
+PA challenge replay recording is disabled while its storage format is redesigned.
+Quest's full progression remains under qualification. Linux checks used WSL,
+software Vulkan and dummy audio. Native Linux hardware, gameplay and
+controller/audio coverage are still open.
 
 ### Package qualification
 
-Build revision: `b1e7ad0e2ee13d76dd1e641a20622b212d959b4e`. Both extracted Release ZIPs passed archive audits, platform smoke and normal intro-to-title startup with `1ST_READ.BIN` and `IP.BIN` absent. Windows executable metadata and the captured authored startup splash show 2026.0.6.292; the Linux embedded version was checked. Linux game/extractor executable bits and OpenSSL 3 linkage were verified. Both extractor bundles match upstream v0.1.0 archive hashes. Linux checks used WSL, software Vulkan, Xvfb and dummy audio. Garage/gameplay screenshots are retained from the previous distribution; startup was recaptured.
+Source revision `04abc278def4388663998b7e72b1bef6f269f4e5`. Both extracted ZIPs passed their package audits,
+platform smoke and normal intro-to-title startup using supplied game files with
+`1ST_READ.BIN` and `IP.BIN` absent. The Linux game and extractor are executable,
+and the Linux player resolved OpenSSL 3. Both extractor bundles match upstream
+v0.1.0. The startup screenshot is from this build. Garage and gameplay images
+are retained from the earlier distribution.
 
 | Platform | Bytes | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | 27778725 | `f11b1d916bff9dd315385f04df2448a03fa5b7e30c642454498c1f3256abe495` |
-| Linux x64 | 30569298 | `5b2bb0b7e81490df66d2c61853192b788a129fdbfb3dedee9a94dd8489af97d3` |
-
-### Package verification
-
-Both Release packages passed final archive audits, platform smoke and intro-to-title checks with `1ST_READ.BIN` and `IP.BIN` absent. Linux checks used WSL with a software Vulkan renderer and dummy audio. Full native Linux gameplay, controller/audio hardware and performance qualification remain open.
+| Windows x64 | 45062712 | `55a74c9dc9a51509e6d65f2591a366f132276a5a727476ad0f03a182d2f538b4` |
+| Linux x64 | 48393720 | `c349cea3e69cbf8bdd01bbd832937081bd3cf22f44ae458b5e24c1a0dfd99b35` |
 
 ## Getting started
 
@@ -180,6 +177,9 @@ pass `--rom-dir <path>`.
 | `--graphics-test`, `--graphics-test-motion` | Open Graphics Test in its standard or repeatable motion mode. |
 | `--graphics-test-seed <N>`, `--graphics-test-frames <N>` | Set the test seed or stop after a fixed number of frames. |
 | `--capture <image.png>` | Write a PNG capture in a supported test mode. |
+| `--model-viewer` | Open the model viewer. Press B to return. |
+| `--capture-car <ID>`, `--capture-rival <ID>` | Capture one model with `--capture`. Use `all` and `--capture-dir <path>` for the full set. |
+| `--skip-splashscreens` | Start at the title screen. |
 | `--battle-entrance-test` | Open the battle entrance diagnostic. |
 | `--preview-quest-reveal` | Play the standalone Quest reveal. |
 | `--title-frames <N>` | Limit title frames for automated testing. |
