@@ -114,23 +114,20 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.307**
-Build revision: `04abc278def4388663998b7e72b1bef6f269f4e5`.
+Version **2026.0.6.308**
+Build revision: `e0abc99ad7fc5c32adf1581d0f28956e076a98a5`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.307-Windows-x64.zip](downloads/txr2-2026.0.6.307-Windows-x64.zip) | `55a74c9dc9a51509e6d65f2591a366f132276a5a727476ad0f03a182d2f538b4` |
-| Linux x64 | [txr2-2026.0.6.307-Linux-x64.zip](downloads/txr2-2026.0.6.307-Linux-x64.zip) | `c349cea3e69cbf8bdd01bbd832937081bd3cf22f44ae458b5e24c1a0dfd99b35` |
+| Windows x64 | [txr2-2026.0.6.308-Windows-x64.zip](downloads/txr2-2026.0.6.308-Windows-x64.zip) | `f98a7d9fe5e5b7f3079a9890fa390672d0d181fdb656e8dea3b41db680706c01` |
+| Linux x64 | [txr2-2026.0.6.308-Linux-x64.zip](downloads/txr2-2026.0.6.308-Linux-x64.zip) | `a1bb510b94b615a7bb8797fe8905b5a6425076788efde158fd08de20b41bf9c3` |
 
 ## This build
 
-Changes since 2026.0.6.292. This is a 0.6 development build.
+Changes since 2026.0.6.307. This is a 0.6 development build.
 
-- Parking Area challenges now include Speed Gates, Endurance and Tofuman's Wangan sprint. The PA shop offers temporary fuel and tyre upgrades and expandable garage storage.
-- The Daikoku workshop opens after a combined Endurance podium. Engine swaps fit an owned donor's engine and gearing to the car you're driving, with donor-based Parts Store upgrades after installation.
-- Endurance supports team lineups and larger fields, with lap markers, position and race placings. A C1 win and a Wangan straight win qualify the combined circuits.
-- Improved tunnel reflections and snowy road material variation, rival challenge decline, HUD alignment and menu artwork filtering.
-- Ordinary replays support switching between the recorded player and rival with Left/Right when an opponent is identified, and cycling the camera with Y.
+- Fixed PA challenge preparation after a completed Quest battle replay.
+- Retained recently used course texture banks at High and Max settings, with a 128 MiB inactive cache.
 
 ### Known limits
 
@@ -141,7 +138,7 @@ controller/audio coverage are still open.
 
 ### Package qualification
 
-Source revision `04abc278def4388663998b7e72b1bef6f269f4e5`. Both extracted ZIPs passed their package audits,
+Source revision `e0abc99ad7fc5c32adf1581d0f28956e076a98a5`. Both extracted ZIPs passed their package audits,
 platform smoke and normal intro-to-title startup using supplied game files with
 `1ST_READ.BIN` and `IP.BIN` absent. The Linux game and extractor are executable,
 and the Linux player resolved OpenSSL 3. Both extractor bundles match upstream
@@ -150,8 +147,8 @@ are retained from the earlier distribution.
 
 | Platform | Bytes | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | 45062712 | `55a74c9dc9a51509e6d65f2591a366f132276a5a727476ad0f03a182d2f538b4` |
-| Linux x64 | 48393720 | `c349cea3e69cbf8bdd01bbd832937081bd3cf22f44ae458b5e24c1a0dfd99b35` |
+| Windows x64 | 45063952 | `f98a7d9fe5e5b7f3079a9890fa390672d0d181fdb656e8dea3b41db680706c01` |
+| Linux x64 | 48395381 | `a1bb510b94b615a7bb8797fe8905b5a6425076788efde158fd08de20b41bf9c3` |
 
 ## Getting started
 
@@ -177,6 +174,9 @@ pass `--rom-dir <path>`.
 | `--graphics-test`, `--graphics-test-motion` | Open Graphics Test in its standard or repeatable motion mode. |
 | `--graphics-test-seed <N>`, `--graphics-test-frames <N>` | Set the test seed or stop after a fixed number of frames. |
 | `--capture <image.png>` | Write a PNG capture in a supported test mode. |
+| `--model-viewer` | Open the model viewer. Press B to return. |
+| `--capture-car <ID>`, `--capture-rival <ID>` | Capture one model with `--capture`. Use `all` and `--capture-dir <path>` for the full set. |
+| `--skip-splashscreens` | Start at the title screen. |
 | `--model-viewer` | Open the model viewer. Press B to return. |
 | `--capture-car <ID>`, `--capture-rival <ID>` | Capture one model with `--capture`. Use `all` and `--capture-dir <path>` for the full set. |
 | `--skip-splashscreens` | Start at the title screen. |
