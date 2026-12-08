@@ -114,23 +114,21 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.316**
-Build revision: `54d3fcddc26eaab79146396013f91c2a6eacc1f4`.
+Version **2026.0.6.320**
+Build revision: `ae5aa596661a4edd914295053b6632164a5c7c51`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.316-Windows-x64.zip](downloads/txr2-2026.0.6.316-Windows-x64.zip) | `5862aab6a4b308cf2b15389760dade0f8451cc772a9dc3ff91f41a476b8f9f00` |
-| Linux x64 | [txr2-2026.0.6.316-Linux-x64.zip](downloads/txr2-2026.0.6.316-Linux-x64.zip) | `bd994e0b29e9264c9d1cb3e2cc93a52b7373d67efaed7e2b0fdf7d7486a2ff6b` |
+| Windows x64 | [txr2-2026.0.6.320-Windows-x64.zip](downloads/txr2-2026.0.6.320-Windows-x64.zip) | `0eb5fddd11ea366978e559fc244c87be32bd7cd1458403b817271dd6685f7950` |
+| Linux x64 | [txr2-2026.0.6.320-Linux-x64.zip](downloads/txr2-2026.0.6.320-Linux-x64.zip) | `5bf04f164efe8512eda91cea28e1a9c26137f260d696c587858e6b1bbd754ee3` |
 
 ## This build
 
-Changes since 2026.0.6.308. This is a 0.6 development build.
+Changes since 2026.0.6.316. This is a 0.6 development build.
 
-- Fixed traffic challenge approach markers, empty SP bars and a taxi-view crash.
-- Fixed returning to the highway after a PA rival challenge.
-- Improved PA challenge completion indicators and result menus, with varied C1 starts.
-- Kept the selected driving camera through PA challenge cinematics.
-- Adjusted Tofuman's sprint power and added PA point console commands.
+- Behind and Chase keep their distance from the car when you hold Look Back.
+- Distant opaque scenery fades in near the draw-distance limit.
+- Streetlight glows stay visible across course junctions.
 
 ### Known limits
 
@@ -141,7 +139,7 @@ controller/audio coverage are still open.
 
 ### Package qualification
 
-Source revision `54d3fcddc26eaab79146396013f91c2a6eacc1f4`. Both extracted ZIPs passed their package audits,
+Source revision `ae5aa596661a4edd914295053b6632164a5c7c51`. Both extracted ZIPs passed their package audits,
 platform smoke and normal intro-to-title startup using supplied game files with
 `1ST_READ.BIN` and `IP.BIN` absent. The Linux game and extractor are executable,
 and the Linux player resolved OpenSSL 3. Both extractor bundles match upstream
@@ -150,8 +148,8 @@ are retained from the earlier distribution.
 
 | Platform | Bytes | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | 45066332 | `5862aab6a4b308cf2b15389760dade0f8451cc772a9dc3ff91f41a476b8f9f00` |
-| Linux x64 | 48401084 | `bd994e0b29e9264c9d1cb3e2cc93a52b7373d67efaed7e2b0fdf7d7486a2ff6b` |
+| Windows x64 | 45077636 | `0eb5fddd11ea366978e559fc244c87be32bd7cd1458403b817271dd6685f7950` |
+| Linux x64 | 48410107 | `5bf04f164efe8512eda91cea28e1a9c26137f260d696c587858e6b1bbd754ee3` |
 
 ## Getting started
 
