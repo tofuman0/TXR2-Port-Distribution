@@ -114,21 +114,24 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.323**
-Build revision: `28a8010575f19e1769ffdc97c17fbdc7f96b98f9`.
+Version **2026.0.6.325**
+Build revision: `6e05fa0f99b70573f69651825e547a2e6f63457c`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.323-Windows-x64.zip](downloads/txr2-2026.0.6.323-Windows-x64.zip) | `1a1df5e9ae987b90812f4124a8f707a347cee683b3cfdcd7b59c13fed16ec226` |
-| Linux x64 | [txr2-2026.0.6.323-Linux-x64.zip](downloads/txr2-2026.0.6.323-Linux-x64.zip) | `b48df3a86f3dc3e20be9d0153ffdb12f83dffa92190eeab918aec667a9bbd4c5` |
+| Windows x64 | [txr2-2026.0.6.325-Windows-x64.zip](downloads/txr2-2026.0.6.325-Windows-x64.zip) | `40abab52e663ce8d70c39b93ad33fdf9721af3023056366f768dddf8ae405ac1` |
+| Linux x64 | [txr2-2026.0.6.325-Linux-x64.zip](downloads/txr2-2026.0.6.325-Linux-x64.zip) | `15d0a461685a6bba7b4b469ecd1a161a2322fbe4dfa58defbb2be71b815d7e36` |
 
 ## This build
 
-Changes since 2026.0.6.320. This is a 0.6 development build.
+Changes since 2026.0.6.323. This is a 0.6 development build.
 
-- Kept road cars' body, window, and light textures separate from course and garage textures.
-- Corrected the Road of Justice team name in Rivals.
-- Suspended the player's vehicle-wear penalties during Parking Area challenges.
+- Added the optional `enable winstreak` console command for clean Quest saves.
+  Each consecutive rival win adds 0.1x to the next win payout. The first win pays
+  1.0x, the multiplier has no gameplay cap, and the normal CP wallet limit
+  applies. `disable winstreak` turns the bonus off and clears the streak.
+- Updated the bundled Dreamcast Disc Extractor to v0.1.1, which fixes
+  detection of the high-density track in CUE images.
 
 ### Known limits
 
@@ -139,17 +142,17 @@ controller/audio coverage are still open.
 
 ### Package qualification
 
-Source revision `28a8010575f19e1769ffdc97c17fbdc7f96b98f9`. Both extracted ZIPs passed their package audits,
+Source revision `6e05fa0f99b70573f69651825e547a2e6f63457c`. Both extracted ZIPs passed their package audits,
 platform smoke and normal intro-to-title startup using supplied game files with
 `1ST_READ.BIN` and `IP.BIN` absent. The Linux game and extractor are executable,
 and the Linux player resolved OpenSSL 3. Both extractor bundles match upstream
-v0.1.0. The startup screenshot is from this build. Garage and gameplay images
+v0.1.1. The startup screenshot is from this build. Garage and gameplay images
 are retained from the earlier distribution.
 
 | Platform | Bytes | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | 45078062 | `1a1df5e9ae987b90812f4124a8f707a347cee683b3cfdcd7b59c13fed16ec226` |
-| Linux x64 | 48410026 | `b48df3a86f3dc3e20be9d0153ffdb12f83dffa92190eeab918aec667a9bbd4c5` |
+| Windows x64 | 45081062 | `40abab52e663ce8d70c39b93ad33fdf9721af3023056366f768dddf8ae405ac1` |
+| Linux x64 | 48414028 | `15d0a461685a6bba7b4b469ecd1a161a2322fbe4dfa58defbb2be71b815d7e36` |
 
 ## Getting started
 
