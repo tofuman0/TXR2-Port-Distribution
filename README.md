@@ -114,21 +114,21 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.320**
-Build revision: `ae5aa596661a4edd914295053b6632164a5c7c51`.
+Version **2026.0.6.323**
+Build revision: `28a8010575f19e1769ffdc97c17fbdc7f96b98f9`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.320-Windows-x64.zip](downloads/txr2-2026.0.6.320-Windows-x64.zip) | `0eb5fddd11ea366978e559fc244c87be32bd7cd1458403b817271dd6685f7950` |
-| Linux x64 | [txr2-2026.0.6.320-Linux-x64.zip](downloads/txr2-2026.0.6.320-Linux-x64.zip) | `5bf04f164efe8512eda91cea28e1a9c26137f260d696c587858e6b1bbd754ee3` |
+| Windows x64 | [txr2-2026.0.6.323-Windows-x64.zip](downloads/txr2-2026.0.6.323-Windows-x64.zip) | `1a1df5e9ae987b90812f4124a8f707a347cee683b3cfdcd7b59c13fed16ec226` |
+| Linux x64 | [txr2-2026.0.6.323-Linux-x64.zip](downloads/txr2-2026.0.6.323-Linux-x64.zip) | `b48df3a86f3dc3e20be9d0153ffdb12f83dffa92190eeab918aec667a9bbd4c5` |
 
 ## This build
 
-Changes since 2026.0.6.316. This is a 0.6 development build.
+Changes since 2026.0.6.320. This is a 0.6 development build.
 
-- Behind and Chase keep their distance from the car when you hold Look Back.
-- Distant opaque scenery fades in near the draw-distance limit.
-- Streetlight glows stay visible across course junctions.
+- Kept road cars' body, window, and light textures separate from course and garage textures.
+- Corrected the Road of Justice team name in Rivals.
+- Suspended the player's vehicle-wear penalties during Parking Area challenges.
 
 ### Known limits
 
@@ -139,7 +139,7 @@ controller/audio coverage are still open.
 
 ### Package qualification
 
-Source revision `ae5aa596661a4edd914295053b6632164a5c7c51`. Both extracted ZIPs passed their package audits,
+Source revision `28a8010575f19e1769ffdc97c17fbdc7f96b98f9`. Both extracted ZIPs passed their package audits,
 platform smoke and normal intro-to-title startup using supplied game files with
 `1ST_READ.BIN` and `IP.BIN` absent. The Linux game and extractor are executable,
 and the Linux player resolved OpenSSL 3. Both extractor bundles match upstream
@@ -148,8 +148,8 @@ are retained from the earlier distribution.
 
 | Platform | Bytes | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | 45077636 | `0eb5fddd11ea366978e559fc244c87be32bd7cd1458403b817271dd6685f7950` |
-| Linux x64 | 48410107 | `5bf04f164efe8512eda91cea28e1a9c26137f260d696c587858e6b1bbd754ee3` |
+| Windows x64 | 45078062 | `1a1df5e9ae987b90812f4124a8f707a347cee683b3cfdcd7b59c13fed16ec226` |
+| Linux x64 | 48410026 | `b48df3a86f3dc3e20be9d0153ffdb12f83dffa92190eeab918aec667a9bbd4c5` |
 
 ## Getting started
 
