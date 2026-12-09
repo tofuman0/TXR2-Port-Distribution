@@ -114,29 +114,23 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.355**
-Build revision: `8a4cd11aba40bfdc33f28df031b9828be0ab997a`.
+Version **2026.0.6.356**
+Build revision: `ccf0cdf72e8a9a0182268f0c0452b77ca58bfd51`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.355-Windows-x64.zip](downloads/txr2-2026.0.6.355-Windows-x64.zip) | `9fc4219945ae6cb592ba08daa078096f54579cbe1761dd4fe4ea64873c33b506` |
-| Linux x64 | [txr2-2026.0.6.355-Linux-x64.zip](downloads/txr2-2026.0.6.355-Linux-x64.zip) | `d5c1dcccca04a4403969e2927dd516abe38f1f9521c6dfc9879c7f2fa34498a8` |
+| Windows x64 | [txr2-2026.0.6.356-Windows-x64.zip](downloads/txr2-2026.0.6.356-Windows-x64.zip) | `8bf1eed1c08ef536704b1706dc6997b9d53411d48668d439e6c45248e98dab60` |
+| Linux x64 | [txr2-2026.0.6.356-Linux-x64.zip](downloads/txr2-2026.0.6.356-Linux-x64.zip) | `1c59109a20ad656219de73c4cd36686cdd43ffae94a436370dd0098d7fd50c55` |
 
 ## This build
 
-Changes since 2026.0.6.325. This is a 0.6 development build.
+Changes since 2026.0.6.355. This is a 0.6 development build.
 
-- Added Drone Chase and Bird’s Eye. Press **Y** to cycle replay views. Drone
-  Chase can fall back, overtake and make a full orbit when there is room.
-- Named replays save the front and rear wheel colours. Desktop replays use
-  the highest body and wheel detail for the player and participating rivals.
-  Close Drone Chase passes limit the size of backfire sprites.
-- Added a live boost and vacuum gauge for qualifying turbo engines and
-  corrected gauge colour highlights and garage action borders.
-- Parking Area crowds vary with the game clock. Added temporary engine wear
-  and wall protection upgrades, and clearer eligibility messages for speed gates.
-- Fixed wheel paint leaking onto adjacent cars and corrected rear plate and
-  blank badge rendering for affected models.
+- Fixed stale smooth-normal geometry on traffic cars after license-plate preparation.
+- Corrected Parking Area Shop entry by touch and reversed bay swipe direction,
+  with one adjacent bay per swipe and no wrapping at either end.
+- Added Vulkan aura format checks and completed Android Parking Area artwork packaging.
+  Android remains a separate local tester build.
 
 ### Known limits
 
@@ -146,20 +140,17 @@ hardware, controller and audio coverage remain open.
 
 ### Package qualification
 
-Source revision `8a4cd11aba40bfdc33f28df031b9828be0ab997a`. Both extracted ZIPs passed the package audit,
+Source revision `ccf0cdf72e8a9a0182268f0c0452b77ca58bfd51`. Both extracted ZIPs passed the package audit,
 platform smoke and normal startup through the title using supplied game
 files with `1ST_READ.BIN` and `IP.BIN` absent. Linux qualification used WSL,
 software Vulkan, Xvfb and dummy audio. Both Linux executables have mode
 0755, and the player resolved OpenSSL 3. Both Disc Extractor bundles
-match upstream v0.1.1. The packaged Windows player also played a saved
-Drone Chase replay with distinct front and rear wheel colours. The startup
-and replay screenshots are from this build. The garage shot is from an
-earlier build.
+match upstream v0.1.1. The startup screenshot is from this build. The garage and gameplay screenshots are retained from earlier verified builds.
 
 | Platform | Bytes | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | 45104727 | `9fc4219945ae6cb592ba08daa078096f54579cbe1761dd4fe4ea64873c33b506` |
-| Linux x64 | 48448070 | `d5c1dcccca04a4403969e2927dd516abe38f1f9521c6dfc9879c7f2fa34498a8` |
+| Windows x64 | 45106840 | `8bf1eed1c08ef536704b1706dc6997b9d53411d48668d439e6c45248e98dab60` |
+| Linux x64 | 48448728 | `1c59109a20ad656219de73c4cd36686cdd43ffae94a436370dd0098d7fd50c55` |
 
 ## Getting started
 
@@ -189,6 +180,7 @@ pass `--rom-dir <path>`.
 | `--capture-car <ID>`, `--capture-rival <ID>` | Capture one model with `--capture`. Use `all` and `--capture-dir <path>` for the full set. |
 | `--skip-splashscreens` | Start at the title screen. |
 | `--battle-entrance-test` | Open the battle entrance diagnostic. |
+| `--native-vulkan-startup` | Run the native startup diagnostic. Use with `--title-frames <N>` or `--graphics-test-frames <N>`. |
 | `--native-vulkan-startup` | Run the native startup diagnostic. Use with `--title-frames <N>` or `--graphics-test-frames <N>`. |
 | `--preview-quest-reveal` | Play the standalone Quest reveal. |
 | `--title-frames <N>` | Limit title frames for automated testing. |
