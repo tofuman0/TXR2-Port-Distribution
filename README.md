@@ -114,43 +114,34 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.356**
-Build revision: `ccf0cdf72e8a9a0182268f0c0452b77ca58bfd51`.
+Version **2026.0.6.377**
+Build revision: `f69f40158a114a9491bbe182a55917f2897600f7`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.356-Windows-x64.zip](downloads/txr2-2026.0.6.356-Windows-x64.zip) | `8bf1eed1c08ef536704b1706dc6997b9d53411d48668d439e6c45248e98dab60` |
-| Linux x64 | [txr2-2026.0.6.356-Linux-x64.zip](downloads/txr2-2026.0.6.356-Linux-x64.zip) | `1c59109a20ad656219de73c4cd36686cdd43ffae94a436370dd0098d7fd50c55` |
+| Windows x64 | [txr2-2026.0.6.377-Windows-x64.zip](downloads/txr2-2026.0.6.377-Windows-x64.zip) | `3480b5ddf3937f3f445803d5587a7dee46e412cfbc1cc4114230c059509d5b13` |
+| Linux x64 | [txr2-2026.0.6.377-Linux-x64.zip](downloads/txr2-2026.0.6.377-Linux-x64.zip) | `3d5366607a37b538daa5271ca45500a70aad691b49fc0232a529039d50bd504e` |
 
 ## This build
 
-Changes since 2026.0.6.355. This is a 0.6 development build.
+Optional Parking Area Contracts are now available in normal Quest play.
 
-- Fixed stale smooth-normal geometry on traffic cars after license-plate preparation.
-- Corrected Parking Area Shop entry by touch and reversed bay swipe direction,
-  with one adjacent bay per swipe and no wrapping at either end.
-- Added Vulkan aura format checks and completed Android Parking Area artwork packaging.
-  Android remains a separate local tester build.
+- Eight contract types pay CP, with one active contract across all PAs.
+- Three persistent offers, starter eligibility, requirements/rank/reward details, completed markers and Default/CP sorting.
+- Native driving, contact, battle and directional road gates supply progress. Time Trial uses the native countdown above the speedometer; battle entry ends its attempt.
+- Automatic CP settlement and contract history are authenticated and saved together, with safe retries and compatibility for older careers.
+- Shared Menu, PlayStation button artwork, selected contract icons and the approved smoothed HUD text.
+- Includes the post-356 gauntlet, rival entrance/recovery, Assist/HUD, nearby streetlight, Quest progression, PA reward/shop and lighting fixes.
 
 ### Known limits
 
-Parking Area challenge replay recording is paused while its storage
-format is being redesigned. Full Quest progression and native Linux
-hardware, controller and audio coverage remain open.
+This remains a 0.6 development build. Parking Area challenge replay recording remains paused during its storage redesign. Contracts bind the existing Komatugawa PA; no new PA entrances are added. Android remains outside distribution. Android Contracts touch and physical-phone performance remain unqualified. Broader Quest progression and native Linux hardware/controller/audio coverage remain open.
 
 ### Package qualification
 
-Source revision `ccf0cdf72e8a9a0182268f0c0452b77ca58bfd51`. Both extracted ZIPs passed the package audit,
-platform smoke and normal startup through the title using supplied game
-files with `1ST_READ.BIN` and `IP.BIN` absent. Linux qualification used WSL,
-software Vulkan, Xvfb and dummy audio. Both Linux executables have mode
-0755, and the player resolved OpenSSL 3. Both Disc Extractor bundles
-match upstream v0.1.1. The startup screenshot is from this build. The garage and gameplay screenshots are retained from earlier verified builds.
+Both final ZIPs passed package audits, version checks, platform smoke and normal intro-to-title startup with 1ST_READ.BIN and IP.BIN physically absent. Developer aura and PA replay diagnostics are disabled. Linux uses the system OpenSSL 3 runtime; its qualification used WSL, software Vulkan, Xvfb and dummy audio. Both Linux programs have mode 0755. The extractor files match upstream v0.1.1. Native physical checks cover all eight contract types and every timed/precision route tier; source, save, settlement, Menu and HUD regressions pass.
 
-| Platform | Bytes | SHA-256 |
-| --- | --- | --- |
-| Windows x64 | 45106840 | `8bf1eed1c08ef536704b1706dc6997b9d53411d48668d439e6c45248e98dab60` |
-| Linux x64 | 48448728 | `1c59109a20ad656219de73c4cd36686cdd43ffae94a436370dd0098d7fd50c55` |
+The matched desktop active/inactive performance receipt is recorded in the source qualification notes. The Android emulator and all build jobs were stopped for those measurements. The source review and signing-secret audits passed. An unrelated pre-existing generic Menu visitor-count fixture remains recorded separately.
 
 ## Getting started
 
@@ -210,3 +201,7 @@ useful normal progression coverage. Do not upload ROMs or original game assets.
 ![Quest garage](screenshots/garage.png)
 
 ![Drone Chase replay with custom wheel colours](screenshots/gameplay.png)
+
+![Contracts in the Parking Area](screenshots/contracts.png)
+
+![Native contract countdown](screenshots/contracts-hud.png)
