@@ -114,34 +114,31 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.377**
-Build revision: `f69f40158a114a9491bbe182a55917f2897600f7`.
+Version **2026.0.6.400**
+Build revision: `d6111bbc6fd0ff13361972ecf0e7c8f63064b6de`.
 
 | Platform | ZIP | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.377-Windows-x64.zip](downloads/txr2-2026.0.6.377-Windows-x64.zip) | `3480b5ddf3937f3f445803d5587a7dee46e412cfbc1cc4114230c059509d5b13` |
-| Linux x64 | [txr2-2026.0.6.377-Linux-x64.zip](downloads/txr2-2026.0.6.377-Linux-x64.zip) | `3d5366607a37b538daa5271ca45500a70aad691b49fc0232a529039d50bd504e` |
+| Windows x64 | [txr2-2026.0.6.400-Windows-x64.zip](downloads/txr2-2026.0.6.400-Windows-x64.zip) | `46f2fa486fdcc621ce90747b2f5fe21c9c9e8faf54a307dd9e48f91a2d4b2367` |
+| Linux x64 | [txr2-2026.0.6.400-Linux-x64.zip](downloads/txr2-2026.0.6.400-Linux-x64.zip) | `14dd6b5cb01d13009f0e350bd3d84a555869e9853cb07c49fe42174c8b812796` |
 
 ## This build
 
-Optional Parking Area Contracts are now available in normal Quest play.
+Parking Area and course rendering now avoid repeated CPU work.
 
-- Eight contract types pay CP, with one active contract across all PAs.
-- Three persistent offers, starter eligibility, requirements/rank/reward details, completed markers and Default/CP sorting.
-- Native driving, contact, battle and directional road gates supply progress. Time Trial uses the native countdown above the speedometer; battle entry ends its attempt.
-- Automatic CP settlement and contract history are authenticated and saved together, with safe retries and compatibility for older careers.
-- Shared Menu, PlayStation button artwork, selected contract icons and the approved smoothed HUD text.
-- Includes the post-356 gauntlet, rival entrance/recovery, Assist/HUD, nearby streetlight, Quest progression, PA reward/shop and lighting fixes.
+- Parking Area interfaces and scene preparation are reused while unchanged.
+- Moving between parked cars reuses fixed body preparation, culls offscreen cars, limits transparency sorting to the viewport and batches compatible opaque draws.
+- Course rendering rejects whole offscreen models before triangle preparation, separately for main and mirror cameras, and uses the same visible-transparency and opaque-batching improvements.
+- Existing course vertex caching remains enabled. The older retained-GPU experiment remains disabled.
+- Includes the compact Contracts acceptance dialog and completion popup improvements since the previous distribution.
 
-### Known limits
+User testing of performance checkpoint 399 reported little to no Parking Area FPS drop and higher course FPS. Results depend on hardware and background load; this is not a universal frame-rate guarantee.
 
-This remains a 0.6 development build. Parking Area challenge replay recording remains paused during its storage redesign. Contracts bind the existing Komatugawa PA; no new PA entrances are added. Android remains outside distribution. Android Contracts touch and physical-phone performance remain unqualified. Broader Quest progression and native Linux hardware/controller/audio coverage remain open.
+### Qualification and limits
 
-### Package qualification
+Both desktop packages passed package/content audits, executable-version and SHA-256 checks, platform smoke and normal intro-to-title startup without the original executables. Linux startup used WSL software Vulkan and dummy audio; native Linux hardware performance remains unverified. Developer aura controls and PA replay diagnostics are compiled out. Minimal publication checks were used, with no long performance or gameplay suite.
 
-Both final ZIPs passed package audits, version checks, platform smoke and normal intro-to-title startup with 1ST_READ.BIN and IP.BIN physically absent. Developer aura and PA replay diagnostics are disabled. Linux uses the system OpenSSL 3 runtime; its qualification used WSL, software Vulkan, Xvfb and dummy audio. Both Linux programs have mode 0755. The extractor files match upstream v0.1.1. Native physical checks cover all eight contract types and every timed/precision route tier; source, save, settlement, Menu and HUD regressions pass.
-
-The matched desktop active/inactive performance receipt is recorded in the source qualification notes. The Android emulator and all build jobs were stopped for those measurements. The source review and signing-secret audits passed. An unrelated pre-existing generic Menu visitor-count fixture remains recorded separately.
+This remains a 0.6 development build. Uncommitted PA/replay experiments are excluded from the source build and preserved locally. Android is not distributed. Existing original-game completion and replay-storage limitations remain open.
 
 ## Getting started
 
