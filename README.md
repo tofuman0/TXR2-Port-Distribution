@@ -6,103 +6,162 @@ release. No original game assets are distributed.
 
 ## Native C++ engine
 
-TXR2 Port runs natively in C++20 on Windows and Linux without Dreamcast CPU
-emulation. These examples are taken directly from the production game code.
+TXR2 Port runs natively in C++20 on Windows, Linux and Android without Dreamcast CPU emulation. These complete functions come directly from the production game code.
 
 <details>
-<summary>Buying car upgrades</summary>
+<summary>Smoothing the driving controls</summary>
 
-The parts shop checks availability, existing ownership and credits before granting a part.
+Moves an input channel toward its target, resets the accumulated response when direction changes and clamps the result to prevent overshoot.
+
+From `src/race_physics.cpp`.
 
 ```cpp
-QuestPartPurchaseResult QuestPartsSession::Buy(QuestPartSelection selection,
-    std::span<uint8_t, QuestProgressBlockBytes> progress)
+void AdvanceRaceControlChannel(RaceControlChannel& channel, std::int32_t target, float step)
 {
-    const auto offer = GetOffer(selection);
-    if (!offer)
+    RequireFinite(channel.m_AccumulatedStep);
+    Require(std::isfinite(step) && step > 0, "Invalid source input response step");
+    auto next = channel;
+    const float current = static_cast<float>(channel.m_Value);
+    if (target > channel.m_Value)
     {
-        return QuestPartPurchaseResult::Unavailable;
+        if (next.m_AccumulatedStep < 0)
+        {
+            next.m_AccumulatedStep = 0;
+        }
+        next.m_AccumulatedStep = RoundFloat(next.m_AccumulatedStep + step);
+        next.m_Value = ConvertToInt(RoundFloat(current + next.m_AccumulatedStep));
+        if (next.m_Value >= target)
+        {
+            next.m_Value = target;
+            next.m_AccumulatedStep = 0;
+        }
     }
-    if (offer->m_Owned)
+    else
     {
-        return QuestPartPurchaseResult::AlreadyOwned;
+        if (next.m_AccumulatedStep > 0)
+        {
+            next.m_AccumulatedStep = 0;
+        }
+        next.m_AccumulatedStep = RoundFloat(next.m_AccumulatedStep - step);
+        next.m_Value = ConvertToInt(RoundFloat(current + next.m_AccumulatedStep));
+        if (next.m_Value <= target)
+        {
+            next.m_Value = target;
+            next.m_AccumulatedStep = 0;
+        }
     }
-
-    if (!DeductCredits(progress, offer->m_Price))
-    {
-        return QuestPartPurchaseResult::InsufficientCredits;
-    }
-    return Grant(selection);
+    channel = next;
 }
 ```
 
 </details>
 
 <details>
-<summary>Previewing modifications safely</summary>
+<summary>Converting a PNG into a sticker</summary>
 
-The garage applies the candidate part to a copy, keeping the fitted car unchanged until the player confirms.
+Centre-crops the image, resizes it with area filtering and alpha coverage, then reduces the colours to the sticker palette. Transparent edge colours do not bleed into the result.
+
+From `src/quest_sticker_import.cpp`.
 
 ```cpp
-std::optional<QuestCarRecord> QuestPartsSession::GetPartPreview(QuestPartSelection selection,
-    std::optional<uint8_t> wheelSetting) const
+QuestStickerImage ConvertQuestStickerImage(const Image& source)
 {
-    if (!GetOffer(selection) || (wheelSetting && (!IsWheel(selection) || *wheelSetting > 4)))
+    if (source.m_Width == 0 || source.m_Height == 0 || source.m_Width > 2048 || source.m_Height > 2048 ||
+        source.m_Rgba.size() != size_t(source.m_Width) * source.m_Height * 4)
     {
-        return {};
+        throw std::runtime_error("Invalid sticker image dimensions");
     }
-
-    // 061480 temporarily applies the candidate to the workspace and
-    // restores the fitted state after updating the preview.
-    auto preview = m_Car;
-    const auto& fields = *FindPartFields(selection);
-    preview.m_Bytes[fields.m_Installed] = static_cast<uint8_t>(selection.m_Variant);
-    if (wheelSetting)
+    // Fill the square canvas from the centered square crop. Area filtering in
+    // premultiplied alpha avoids bleeding hidden RGB into transparent edges.
+    const double side = std::min(source.m_Width, source.m_Height);
+    const double originX = (source.m_Width - side) * 0.5;
+    const double originY = (source.m_Height - side) * 0.5;
+    const double scale = side / 64;
+    std::array<uint16_t, 4096> pixels{};
+    std::array<bool, 4096> opaque{};
+    for (size_t y = 0; y < 64; ++y)
     {
-        preview.m_Bytes[WheelOffset] = *wheelSetting;
+        const double top = originY + y * scale;
+        const double bottom = top + scale;
+        for (size_t x = 0; x < 64; ++x)
+        {
+            const double left = originX + x * scale;
+            const double right = left + scale;
+            double alpha = 0;
+            std::array<double, 3> channels{};
+            for (uint32_t row = static_cast<uint32_t>(top); row < std::min(source.m_Height,
+                static_cast<uint32_t>(std::ceil(bottom))); ++row)
+            {
+                const double vertical = std::min(bottom, double(row + 1)) - std::max(top, double(row));
+                for (uint32_t column = static_cast<uint32_t>(left); column < std::min(source.m_Width,
+                    static_cast<uint32_t>(std::ceil(right))); ++column)
+                {
+                    const double weight = vertical * (std::min(right, double(column + 1)) - std::max(left, double(column)));
+                    const size_t offset = (size_t(row) * source.m_Width + column) * 4;
+                    const double coverage = weight * source.m_Rgba[offset + 3];
+                    alpha += coverage;
+                    for (size_t channel = 0; channel < 3; ++channel)
+                    {
+                        channels[channel] += source.m_Rgba[offset + channel] * coverage;
+                    }
+                }
+            }
+            const size_t target = (63 - y) * 64 + x;
+            opaque[target] = alpha >= 128 * scale * scale;
+            if (opaque[target])
+            {
+                for (size_t channel = 0; channel < 3; ++channel)
+                {
+                    const auto component = static_cast<uint16_t>(std::clamp(
+                        std::lround(channels[channel] / (alpha * 8)), 0L, 31L));
+                    pixels[target] |= static_cast<uint16_t>(component << ((2 - channel) * 5));
+                }
+            }
+        }
     }
-    return preview;
+    QuestStickerImage image;
+    for (size_t index = 1; index < image.m_Palette.size(); ++index)
+    {
+        image.m_Palette[index] = { 255, 0, 0, 0 };
+    }
+    QuantizeSticker(image, pixels, opaque);
+    return image;
 }
 ```
 
 </details>
 
 <details>
-<summary>Battle rewards</summary>
+<summary>Validating the Time Attack route</summary>
 
-Battle payouts combine remaining SP, distance, rival priority and encounter history using the recovered game rules.
+Tracks mandatory sections in order. Crossing a later section cannot advance the route until the player passes the next required checkpoint.
+
+From `src/race_time_attack.cpp`.
 
 ```cpp
-BattleAward Battle::CalculateAward(const BattleResult& result, const BattleAwardRules& rules)
+bool PassedRouteCheckpoints(RaceTimeAttackState& state, const RaceTimeAttackGlobals& globals,
+    TrackPosition position)
 {
-    constexpr std::array TypeMultipliers{ 0, 1, 2, 3, 3, 4, 5, 3, 0, 0 }; // 0B54C8
-    const int32_t typeIndex = -int32_t(rules.m_RivalType);
-    if (typeIndex < 0 || static_cast<std::size_t>(typeIndex) >= TypeMultipliers.size() ||
-        result.m_PlayerSp < 0 || result.m_PlayerSp > 5000000)
+    if (state.m_State10 != 25 || globals.m_Course != 4)
     {
-        throw std::invalid_argument("Invalid battle award rival type or SP");
+        return true;
     }
 
-    const auto components = CalculateAwardComponents(result.m_Distance, result.m_PlayerSp,
-        result.m_Outcome == BattleOutcome::Win);
-    BattleAward award{};
-    award.m_SpThousandths = components.m_SpThousandths;
-    award.m_SpComponent = components.m_SpComponent;
-    award.m_RawDistance = components.m_RawDistance;
-    award.m_DistanceComponent = components.m_DistanceComponent;
-    if (result.m_Outcome == BattleOutcome::Win)
+    const auto& route = globals.m_Direction == 0 ? ExpresswayFrom466 : ExpresswayFrom186;
+    if (state.m_NextCheckpoint >= route.size())
     {
-        award.m_ResultMultiplier = rules.m_Defeated ? 2 : rules.m_Encountered ? 4 : 5;
+        return true;
     }
 
-    award.m_RivalComponent = (int32_t(rules.m_RivalPriority) + 1) * 2000;
-    award.m_AdjustedSpComponent =
-        static_cast<int32_t>(float(award.m_SpComponent) * (rules.m_SpBonus ? 1.5f : 1.0f)) / 100 * 100;
-    award.m_TypeMultiplier = TypeMultipliers[static_cast<std::size_t>(typeIndex)];
-    const float total = std::fma(float(award.m_RivalComponent), float(award.m_ResultMultiplier),
-        float(award.m_AdjustedSpComponent)) + float(award.m_DistanceComponent);
-    award.m_Cp = (static_cast<int32_t>(total) / 100) * award.m_TypeMultiplier;
-    return award;
+    const auto& checkpoint = route[state.m_NextCheckpoint];
+    const bool onSection = position.m_Road >= checkpoint.m_FirstRoad && position.m_Road <= checkpoint.m_LastRoad;
+    const bool before = onSection && position.m_Offset < checkpoint.m_Sample;
+    if (state.m_BeforeCheckpoint && onSection && !before)
+    {
+        state.m_NextCheckpoint++;
+    }
+    state.m_BeforeCheckpoint = before;
+    return state.m_NextCheckpoint == route.size();
 }
 ```
 
@@ -114,27 +173,20 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.421**
-Build revision: `8e0b57d1057a7d91df5ed05a1fcdd36995423f32`.
+Version **2026.0.6.423**
+Build revision: `3237d1543af28d8657edc7cec0640ae442d285c2`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.421-Windows-x64.zip](downloads/txr2-2026.0.6.421-Windows-x64.zip) | `b596f796c021708e4eab132797e7e9222938545367aa177cd4f48be7aa4ae0e7` |
-| Linux x64 | [txr2-2026.0.6.421-Linux-x64.zip](downloads/txr2-2026.0.6.421-Linux-x64.zip) | `7cef63d0c1ff5e05293410b1bd6d745e1e028c2f7957db996fbcc11f999ad4b1` |
-| Android ARM64 | [txr2-2026.0.6.421-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.421-Android-arm64-v8a.apk) | `ba0e2c825be747afa0a12c061f2fe549de77421045e31050c833a32ed2bda0dc` |
+| Windows x64 | [txr2-2026.0.6.423-Windows-x64.zip](downloads/txr2-2026.0.6.423-Windows-x64.zip) | `3b5c6218a1dad24be7076b12cea3226e1b120691cd4825ab9d0a9939f0ef0973` |
+| Linux x64 | [txr2-2026.0.6.423-Linux-x64.zip](downloads/txr2-2026.0.6.423-Linux-x64.zip) | `8b1581ad7caca1aa7fad0bd2582a36df558a7397f3c03583da798b957a86e02d` |
+| Android ARM64 | [txr2-2026.0.6.423-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.423-Android-arm64-v8a.apk) | `5e208e477772d20821d4430a15f551ef855c026ef55becc5f75497930671633e` |
 
 ## This build
 
-Import PNG stickers from **Sticker Edit > Load > Import**. The grid shows eight converted thumbnails per page. Save a design to keep it in one of the four custom slots.
+Fixes the Sticker Editor when Enter is assigned to both Confirm and Start. Enter now toggles the tool menu once on release. Holding it no longer selects a tool or closes the menu, and toggling leaves the drawing unchanged.
 
-- Put PNGs in `data/stickers` on desktop. On Android, use `stickers` in the selected data folder. Single-image installs use `data/stickers` in the app's external files folder.
-- Images up to 8 MiB and 2048 pixels per side are centre-cropped to 64 x 64 with up to 15 colours plus transparency.
-- Start or Enter toggles sticker tools on release. Save waits for a separate press to pick a slot. Touch controls now include the labels beside the canvas.
-- In Change Car, choose **Start / Rename** to edit the name and number plate together.
-- Clean challenges require a win without touching walls or other vehicles.
-- Music Test now includes all 32 tracks in the retail music archive.
-
-Desktop startup was checked through the title screen. Android passed build, signing and package checks. Gameplay on Android and Linux has not been verified for this release.
+The correction was confirmed in the Windows player with the overlapping bindings and regression checks for quick taps and long holds. Windows and Linux packages passed startup through the title screen. Android passed production signing, lint and package checks. Android gameplay has not been checked for this build.
 
 ## Getting started
 
