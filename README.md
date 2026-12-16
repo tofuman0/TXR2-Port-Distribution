@@ -114,35 +114,42 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.400**
-Build revision: `d6111bbc6fd0ff13361972ecf0e7c8f63064b6de`.
+Version **2026.0.6.405**
+Build revision: `9d3895a96100afed8f698571dcfb2a5d57e5e4de`.
 
-| Platform | ZIP | SHA-256 |
+| Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.400-Windows-x64.zip](downloads/txr2-2026.0.6.400-Windows-x64.zip) | `46f2fa486fdcc621ce90747b2f5fe21c9c9e8faf54a307dd9e48f91a2d4b2367` |
-| Linux x64 | [txr2-2026.0.6.400-Linux-x64.zip](downloads/txr2-2026.0.6.400-Linux-x64.zip) | `14dd6b5cb01d13009f0e350bd3d84a555869e9853cb07c49fe42174c8b812796` |
+| Windows x64 | [txr2-2026.0.6.405-Windows-x64.zip](downloads/txr2-2026.0.6.405-Windows-x64.zip) | `35ca0f68d7d9d2eb6f88c855c7018b788316d1779f1e2e4f334cbafbb576204d` |
+| Linux x64 | [txr2-2026.0.6.405-Linux-x64.zip](downloads/txr2-2026.0.6.405-Linux-x64.zip) | `5c845432dab0c23aed5d16a4a0ad9209459a84a4e4bfe0387650e53e36ee5b7d` |
+| Android ARM64 | [txr2-2026.0.6.405-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.405-Android-arm64-v8a.apk) | `f4d101fc6a5f239d5547bb475451c484202d536fc3e030e59eff56740e695cb1` |
 
 ## This build
 
-Parking Area and course rendering now avoid repeated CPU work.
+Android touch controls and the New Quest name-entry footer are corrected.
 
-- Parking Area interfaces and scene preparation are reused while unchanged.
-- Moving between parked cars reuses fixed body preparation, culls offscreen cars, limits transparency sorting to the viewport and batches compatible opaque draws.
-- Course rendering rejects whole offscreen models before triangle preparation, separately for main and mirror cameras, and uses the same visible-transparency and opaque-batching improvements.
-- Existing course vertex caching remains enabled. The older retained-GPU experiment remains disabled.
-- Includes the compact Contracts acceptance dialog and completion popup improvements since the previous distribution.
-
-User testing of performance checkpoint 399 reported little to no Parking Area FPS drop and higher course FPS. Results depend on hardware and background load; this is not a universal frame-rate guarantee.
+- Touching license-plate END no longer confirms a duplicate final letter.
+- Light-flash taps hold the lights for 500 ms.
+- Car-colour arrows have larger touch targets; nearby taps cannot confirm the car.
+- A tap rejects an incoming challenge through the native brake controls. Forced challenges remain mandatory.
+- The New Quest footer uses the standard A/OK and B/Back positions, with the other controls beside them. Both L/R circles are complete and the row follows the right edge in widescreen.
+- Sticker editing supports continuous Dot strokes, reliable tool selection, Copy/Cut reselection, cancelled pan/pinch rollback and the existing OK/Back footer in palette/sample/load/save. Drawing retains Undo.
+- Includes the distant-vehicle preparation changes committed since build 400.
 
 ### Qualification and limits
 
-Both desktop packages passed package/content audits, executable-version and SHA-256 checks, platform smoke and normal intro-to-title startup without the original executables. Linux startup used WSL software Vulkan and dummy audio; native Linux hardware performance remains unverified. Developer aura controls and PA replay diagnostics are compiled out. Minimal publication checks were used, with no long performance or gameplay suite.
+Nine focused Windows suites passed, including sticker tools, clipboard, palette, slot navigation and gesture cancellation at three logical widths, plus native forced-challenge rules. The footer was inspected in native 4:3 and widescreen renders. Both desktop packages passed content, version, hash and executable-mode checks, platform smoke and normal intro-to-title startup with the original executables absent. Linux used WSL software Vulkan and dummy audio; native Linux hardware performance is unverified.
 
-This remains a 0.6 development build. Uncommitted PA/replay experiments are excluded from the source build and preserved locally. Android is not distributed. Existing original-game completion and replay-storage limitations remain open.
+Android ARM64 passed lint, unsigned and signed package audits and pinned production-certificate verification. It updates signed production build 402 using the same certificate. Physical-device gesture comfort, representative performance and a complete gameplay qualification remain open. Developer aura controls and PA replay diagnostics are compiled out on all three platforms.
+
+This remains a 0.6 development build. Uncommitted PA/replay experiments are excluded from the release inputs and preserved locally. Existing original-game completion and replay-storage limitations remain open.
 
 ## Getting started
 
-Download and extract the ZIP for your operating system. Place your own extracted
+**Android ARM64** — Download and open the APK. If prompted, allow installation from your browser or file manager. Extract your own US Dreamcast disc (`T40211N V1.002`) on a computer, copy the extracted files to your device and select their folder on first launch. You can select an existing extracted folder already on your phone.
+
+The production app installs alongside the older feasibility app. Select the data folder again; saves and settings do not transfer automatically. Keep the older app if you need its saves. Install production updates over the existing production app.
+
+**Windows and Linux** — Download and extract the ZIP for your operating system. Place your own extracted
 game files directly in `data` beside the executable. The bundled Dreamcast
 Disc Extractor is in `Disc Extractor`. Choose your disc image as ROM In and
 the game's `data` folder as Data Out. Use the supported US
@@ -168,7 +175,6 @@ pass `--rom-dir <path>`.
 | `--capture-car <ID>`, `--capture-rival <ID>` | Capture one model with `--capture`. Use `all` and `--capture-dir <path>` for the full set. |
 | `--skip-splashscreens` | Start at the title screen. |
 | `--battle-entrance-test` | Open the battle entrance diagnostic. |
-| `--native-vulkan-startup` | Run the native startup diagnostic. Use with `--title-frames <N>` or `--graphics-test-frames <N>`. |
 | `--native-vulkan-startup` | Run the native startup diagnostic. Use with `--title-frames <N>` or `--graphics-test-frames <N>`. |
 | `--preview-quest-reveal` | Play the standalone Quest reveal. |
 | `--title-frames <N>` | Limit title frames for automated testing. |
