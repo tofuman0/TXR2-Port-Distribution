@@ -114,32 +114,27 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.411**
-Build revision: `ee7b2b538879f3071350249851f0bf06d95c7fa2`.
+Version **2026.0.6.421**
+Build revision: `8e0b57d1057a7d91df5ed05a1fcdd36995423f32`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.411-Windows-x64.zip](downloads/txr2-2026.0.6.411-Windows-x64.zip) | `fe92012777f20f909a2f006f76e3c11a1433dfb00a8af49730279034994fdd3c` |
-| Linux x64 | [txr2-2026.0.6.411-Linux-x64.zip](downloads/txr2-2026.0.6.411-Linux-x64.zip) | `c105e1048aab8e2fe2ef4833915bcea9f9573676248cf2b4ca1c1a2f2dc3b817` |
-| Android ARM64 | [txr2-2026.0.6.411-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.411-Android-arm64-v8a.apk) | `e07b76b9b36ba1c54d837141ea708451fea8501efd0caa4a06d1b44341a4cdb9` |
+| Windows x64 | [txr2-2026.0.6.421-Windows-x64.zip](downloads/txr2-2026.0.6.421-Windows-x64.zip) | `b596f796c021708e4eab132797e7e9222938545367aa177cd4f48be7aa4ae0e7` |
+| Linux x64 | [txr2-2026.0.6.421-Linux-x64.zip](downloads/txr2-2026.0.6.421-Linux-x64.zip) | `7cef63d0c1ff5e05293410b1bd6d745e1e028c2f7957db996fbcc11f999ad4b1` |
+| Android ARM64 | [txr2-2026.0.6.421-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.421-Android-arm64-v8a.apk) | `ba0e2c825be747afa0a12c061f2fe549de77421045e31050c833a32ed2bda0dc` |
 
 ## This build
 
-Time Attack ghosts now render at 50% opacity in a separate pass. This reduces the slowdown when your car overlaps a ghost.
+Import PNG stickers from **Sticker Edit > Load > Import**. The grid shows eight converted thumbnails per page. Save a design to keep it in one of the four custom slots.
 
-- Time Attack plays Jingle 1 during the countdown and switches to battle music at GO, including after a retry.
-- Yellow barriers block off-route exits in Time Attack. Both Tokyo Expressway routes require the full sequence of checkpoints. Quick Race barriers remain solid.
-- Time Attack Course Select shows your best saved time for the selected class and route.
-- Parking Area guest battles switch to results music when they finish. Returning to the PA or cruising restores the appropriate music. Race setup no longer eats into the driving countdown.
-- S30Z wheel colour previews no longer crash on affected rims, including TYPE-7.
-- The Sticker Editor pencil tip lines up with the painted pixel at every zoom level. You can cycle colours with the triggers while the tool wheel is open.
-- In Rivals, the transmission prompt darkens the full screen, the selected car flashes its hazards and rerace playback shows REPLAY.
+- Put PNGs in `data/stickers` on desktop. On Android, use `stickers` in the selected data folder. Single-image installs use `data/stickers` in the app's external files folder.
+- Images up to 8 MiB and 2048 pixels per side are centre-cropped to 64 x 64 with up to 15 colours plus transparency.
+- Start or Enter toggles sticker tools on release. Save waits for a separate press to pick a slot. Touch controls now include the labels beside the canvas.
+- In Change Car, choose **Start / Rename** to edit the name and number plate together.
+- Clean challenges require a win without touching walls or other vehicles.
+- Music Test now includes all 32 tracks in the retail music archive.
 
-### Platform checks
-
-Both desktop packages passed startup through the title screen. Linux was checked with software Vulkan under WSL. The signed Android ARM64 APK uses the same production certificate as 405 and passed lint and package checks. Android gameplay and native Linux GPU performance were not tested for this release.
-
-This is a 0.6 development build.
+Desktop startup was checked through the title screen. Android passed build, signing and package checks. Gameplay on Android and Linux has not been verified for this release.
 
 ## Getting started
 
