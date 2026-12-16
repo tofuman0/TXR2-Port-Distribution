@@ -114,42 +114,40 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.405**
-Build revision: `9d3895a96100afed8f698571dcfb2a5d57e5e4de`.
+Version **2026.0.6.411**
+Build revision: `ee7b2b538879f3071350249851f0bf06d95c7fa2`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.405-Windows-x64.zip](downloads/txr2-2026.0.6.405-Windows-x64.zip) | `35ca0f68d7d9d2eb6f88c855c7018b788316d1779f1e2e4f334cbafbb576204d` |
-| Linux x64 | [txr2-2026.0.6.405-Linux-x64.zip](downloads/txr2-2026.0.6.405-Linux-x64.zip) | `5c845432dab0c23aed5d16a4a0ad9209459a84a4e4bfe0387650e53e36ee5b7d` |
-| Android ARM64 | [txr2-2026.0.6.405-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.405-Android-arm64-v8a.apk) | `f4d101fc6a5f239d5547bb475451c484202d536fc3e030e59eff56740e695cb1` |
+| Windows x64 | [txr2-2026.0.6.411-Windows-x64.zip](downloads/txr2-2026.0.6.411-Windows-x64.zip) | `fe92012777f20f909a2f006f76e3c11a1433dfb00a8af49730279034994fdd3c` |
+| Linux x64 | [txr2-2026.0.6.411-Linux-x64.zip](downloads/txr2-2026.0.6.411-Linux-x64.zip) | `c105e1048aab8e2fe2ef4833915bcea9f9573676248cf2b4ca1c1a2f2dc3b817` |
+| Android ARM64 | [txr2-2026.0.6.411-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.411-Android-arm64-v8a.apk) | `e07b76b9b36ba1c54d837141ea708451fea8501efd0caa4a06d1b44341a4cdb9` |
 
 ## This build
 
-Android touch controls and the New Quest name-entry footer are corrected.
+Time Attack ghosts now render at 50% opacity in a separate pass. This reduces the slowdown when your car overlaps a ghost.
 
-- Touching license-plate END no longer confirms a duplicate final letter.
-- Light-flash taps hold the lights for 500 ms.
-- Car-colour arrows have larger touch targets; nearby taps cannot confirm the car.
-- A tap rejects an incoming challenge through the native brake controls. Forced challenges remain mandatory.
-- The New Quest footer uses the standard A/OK and B/Back positions, with the other controls beside them. Both L/R circles are complete and the row follows the right edge in widescreen.
-- Sticker editing supports continuous Dot strokes, reliable tool selection, Copy/Cut reselection, cancelled pan/pinch rollback and the existing OK/Back footer in palette/sample/load/save. Drawing retains Undo.
-- Includes the distant-vehicle preparation changes committed since build 400.
+- Time Attack plays Jingle 1 during the countdown and switches to battle music at GO, including after a retry.
+- Yellow barriers block off-route exits in Time Attack. Both Tokyo Expressway routes require the full sequence of checkpoints. Quick Race barriers remain solid.
+- Time Attack Course Select shows your best saved time for the selected class and route.
+- Parking Area guest battles switch to results music when they finish. Returning to the PA or cruising restores the appropriate music. Race setup no longer eats into the driving countdown.
+- S30Z wheel colour previews no longer crash on affected rims, including TYPE-7.
+- The Sticker Editor pencil tip lines up with the painted pixel at every zoom level. You can cycle colours with the triggers while the tool wheel is open.
+- In Rivals, the transmission prompt darkens the full screen, the selected car flashes its hazards and rerace playback shows REPLAY.
 
-### Qualification and limits
+### Platform checks
 
-Nine focused Windows suites passed, including sticker tools, clipboard, palette, slot navigation and gesture cancellation at three logical widths, plus native forced-challenge rules. The footer was inspected in native 4:3 and widescreen renders. Both desktop packages passed content, version, hash and executable-mode checks, platform smoke and normal intro-to-title startup with the original executables absent. Linux used WSL software Vulkan and dummy audio; native Linux hardware performance is unverified.
+Both desktop packages passed startup through the title screen. Linux was checked with software Vulkan under WSL. The signed Android ARM64 APK uses the same production certificate as 405 and passed lint and package checks. Android gameplay and native Linux GPU performance were not tested for this release.
 
-Android ARM64 passed lint, unsigned and signed package audits and pinned production-certificate verification. It updates signed production build 402 using the same certificate. Physical-device gesture comfort, representative performance and a complete gameplay qualification remain open. Developer aura controls and PA replay diagnostics are compiled out on all three platforms.
-
-This remains a 0.6 development build. Uncommitted PA/replay experiments are excluded from the release inputs and preserved locally. Existing original-game completion and replay-storage limitations remain open.
+This is a 0.6 development build.
 
 ## Getting started
 
-**Android ARM64** — Download and open the APK. If prompted, allow installation from your browser or file manager. Extract your own US Dreamcast disc (`T40211N V1.002`) on a computer, copy the extracted files to your device and select their folder on first launch. You can select an existing extracted folder already on your phone.
+**Android ARM64** â€” Download and open the APK. If prompted, allow installation from your browser or file manager. Extract your own US Dreamcast disc (`T40211N V1.002`) on a computer, copy the extracted files to your device and select their folder on first launch. You can select an existing extracted folder already on your phone.
 
 The production app installs alongside the older feasibility app. Select the data folder again; saves and settings do not transfer automatically. Keep the older app if you need its saves. Install production updates over the existing production app.
 
-**Windows and Linux** — Download and extract the ZIP for your operating system. Place your own extracted
+**Windows and Linux** â€” Download and extract the ZIP for your operating system. Place your own extracted
 game files directly in `data` beside the executable. The bundled Dreamcast
 Disc Extractor is in `Disc Extractor`. Choose your disc image as ROM In and
 the game's `data` folder as Data Out. Use the supported US
