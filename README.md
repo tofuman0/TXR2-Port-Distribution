@@ -173,20 +173,18 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.423**
-Build revision: `3237d1543af28d8657edc7cec0640ae442d285c2`.
+Version **2026.0.6.426**
+Build revision: `1e190b4fce2fc6529bf1ae02892793fc00c712ae`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.423-Windows-x64.zip](downloads/txr2-2026.0.6.423-Windows-x64.zip) | `3b5c6218a1dad24be7076b12cea3226e1b120691cd4825ab9d0a9939f0ef0973` |
-| Linux x64 | [txr2-2026.0.6.423-Linux-x64.zip](downloads/txr2-2026.0.6.423-Linux-x64.zip) | `8b1581ad7caca1aa7fad0bd2582a36df558a7397f3c03583da798b957a86e02d` |
-| Android ARM64 | [txr2-2026.0.6.423-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.423-Android-arm64-v8a.apk) | `5e208e477772d20821d4430a15f551ef855c026ef55becc5f75497930671633e` |
+| Windows x64 | [txr2-2026.0.6.426-Windows-x64.zip](downloads/txr2-2026.0.6.426-Windows-x64.zip) | `4a39e8a74fb7fded1692bc363660e55f1a78144627bd70406937fc23cfa04d62` |
+| Linux x64 | [txr2-2026.0.6.426-Linux-x64.zip](downloads/txr2-2026.0.6.426-Linux-x64.zip) | `abffb380475c423f20ec7ed0b18ee17956300f55cb2dabe980a0c6eaf9bd0dff` |
+| Android ARM64 | [txr2-2026.0.6.426-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.426-Android-arm64-v8a.apk) | `0ac59ce08939b7fa1a5fc97fe294036b1128e87774b05610cd21dec5121ac892` |
 
 ## This build
 
-Fixes the Sticker Editor when Enter is assigned to both Confirm and Start. Enter now toggles the tool menu once on release. Holding it no longer selects a tool or closes the menu, and toggling leaves the drawing unchanged.
-
-The correction was confirmed in the Windows player with the overlapping bindings and regression checks for quick taps and long holds. Windows and Linux packages passed startup through the title screen. Android passed production signing, lint and package checks. Android gameplay has not been checked for this build.
+Adds the driver-head cockpit camera and fixes flickering building details, lights and licence plates on Android. The OnePlus 7 Pro 5G test confirmed the flicker stopped and frame rate appeared normal without recording. Other Android GPUs and replay rendering remain unqualified.
 
 ## Getting started
 
