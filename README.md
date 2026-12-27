@@ -173,24 +173,31 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.426**
-Build revision: `1e190b4fce2fc6529bf1ae02892793fc00c712ae`.
+Version **2026.0.6.434**
+
+Built from `5580ba88c74618a0ae3a91574173a9e58e75fca7`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.426-Windows-x64.zip](downloads/txr2-2026.0.6.426-Windows-x64.zip) | `4a39e8a74fb7fded1692bc363660e55f1a78144627bd70406937fc23cfa04d62` |
-| Linux x64 | [txr2-2026.0.6.426-Linux-x64.zip](downloads/txr2-2026.0.6.426-Linux-x64.zip) | `abffb380475c423f20ec7ed0b18ee17956300f55cb2dabe980a0c6eaf9bd0dff` |
-| Android ARM64 | [txr2-2026.0.6.426-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.426-Android-arm64-v8a.apk) | `0ac59ce08939b7fa1a5fc97fe294036b1128e87774b05610cd21dec5121ac892` |
+| Windows x64 | [txr2-2026.0.6.434-Windows-x64.zip](downloads/txr2-2026.0.6.434-Windows-x64.zip) | `acdf09f56b550bf51654b37e595b57d8a156e59809941155a7a3634e28cade39` |
+| Linux x64 | [txr2-2026.0.6.434-Linux-x64.zip](downloads/txr2-2026.0.6.434-Linux-x64.zip) | `16470b13943850f12aa3bf8765e92159063e94e123c790499383fc5c054f2c38` |
+| Android ARM64 | [txr2-2026.0.6.434-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.434-Android-arm64-v8a.apk) | `153314735de903aed16eea7de2d056633d8c2939fdf1a434460847ee0ad1bce9` |
 
 ## This build
 
-Adds the driver-head cockpit camera and fixes flickering building details, lights and licence plates on Android. The OnePlus 7 Pro 5G test confirmed the flicker stopped and frame rate appeared normal without recording. Other Android GPUs and replay rendering remain unqualified.
+- Android players can export and import saves, replays, stickers and other progress under **Options > Data Transfer**.
+- Rival names, biographies, team names and B.A.D. names now support editable language files. The game creates missing English defaults and keeps existing translations.
+- Android Options now keeps the Controls panel above the footer and scrolls long labels when selected.
+- Fixed a Vulkan rendering issue that could show the light from a backfire without the flame.
+- Fixed the Wangan Speed Trap challenge across all three lanes and restored saved Auto snow preferences.
 
 ## Getting started
 
 **Android ARM64** — Download and open the APK. If prompted, allow installation from your browser or file manager. Extract your own US Dreamcast disc (`T40211N V1.002`) on a computer, copy the extracted files to your device and select their folder on first launch. You can select an existing extracted folder already on your phone.
 
-The production app installs alongside the older feasibility app. Select the data folder again; saves and settings do not transfer automatically. Keep the older app if you need its saves. Install production updates over the existing production app.
+For a new installation or a normal update, use **TXR2**. Install updates over the existing app to keep your progress. Keep the older Android app installed if it contains progress you need. Separate installations do not share saves automatically.
+
+**Options > Data Transfer** opens the Android file picker. Importing a backup replaces all progress after confirmation. The game first saves a copy of the current profile in **Downloads/TXR2**, keeps your device settings and restarts automatically.
 
 **Windows and Linux** — Download and extract the ZIP for your operating system. Place your own extracted
 game files directly in `data` beside the executable. The bundled Dreamcast
