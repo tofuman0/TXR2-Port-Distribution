@@ -173,23 +173,20 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.434**
+Version **2026.0.6.435**
 
-Built from `5580ba88c74618a0ae3a91574173a9e58e75fca7`.
+Built from `3d632a6d511b0a07a5bcfd0a5ecf64e4dfd7c12f`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.434-Windows-x64.zip](downloads/txr2-2026.0.6.434-Windows-x64.zip) | `acdf09f56b550bf51654b37e595b57d8a156e59809941155a7a3634e28cade39` |
-| Linux x64 | [txr2-2026.0.6.434-Linux-x64.zip](downloads/txr2-2026.0.6.434-Linux-x64.zip) | `16470b13943850f12aa3bf8765e92159063e94e123c790499383fc5c054f2c38` |
-| Android ARM64 | [txr2-2026.0.6.434-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.434-Android-arm64-v8a.apk) | `153314735de903aed16eea7de2d056633d8c2939fdf1a434460847ee0ad1bce9` |
+| Windows x64 | [txr2-2026.0.6.435-Windows-x64.zip](downloads/txr2-2026.0.6.435-Windows-x64.zip) | `6ecf899eefa4e57bb2ff7573d498b44d30ee95674f253dae80f40b64d2e22caa` |
+| Linux x64 | [txr2-2026.0.6.435-Linux-x64.zip](downloads/txr2-2026.0.6.435-Linux-x64.zip) | `1020e7d301b14bba1bd155c44d620b1a0c11821c6baf58c677797599415c6a77` |
+| Android ARM64 | [txr2-2026.0.6.435-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.435-Android-arm64-v8a.apk) | `b5786ec10fceb868496c78868a5ee2511d4ccac25950f17a6971c6c65fc23960` |
 
 ## This build
 
-- Android players can export and import saves, replays, stickers and other progress under **Options > Data Transfer**.
-- Rival names, biographies, team names and B.A.D. names now support editable language files. The game creates missing English defaults and keeps existing translations.
-- Android Options now keeps the Controls panel above the footer and scrolls long labels when selected.
-- Fixed a Vulkan rendering issue that could show the light from a backfire without the flame.
-- Fixed the Wangan Speed Trap challenge across all three lanes and restored saved Auto snow preferences.
+- Fixed an Android replay bug that could show the car steering into a wall after a Quest win. New recordings keep steering and pedal inputs in sync when you lift your fingers or switch to a controller.
+- Existing recordings may still show the original drift.
 
 ## Getting started
 
