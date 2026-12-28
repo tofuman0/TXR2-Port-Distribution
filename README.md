@@ -173,20 +173,20 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.435**
+Version **2026.0.6.436**
 
-Built from `3d632a6d511b0a07a5bcfd0a5ecf64e4dfd7c12f`.
+Built from `c829a8d1b909e8ee75259fffb92a246c0efe48b9`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.435-Windows-x64.zip](downloads/txr2-2026.0.6.435-Windows-x64.zip) | `6ecf899eefa4e57bb2ff7573d498b44d30ee95674f253dae80f40b64d2e22caa` |
-| Linux x64 | [txr2-2026.0.6.435-Linux-x64.zip](downloads/txr2-2026.0.6.435-Linux-x64.zip) | `1020e7d301b14bba1bd155c44d620b1a0c11821c6baf58c677797599415c6a77` |
-| Android ARM64 | [txr2-2026.0.6.435-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.435-Android-arm64-v8a.apk) | `b5786ec10fceb868496c78868a5ee2511d4ccac25950f17a6971c6c65fc23960` |
+| Windows x64 | [txr2-2026.0.6.436-Windows-x64.zip](downloads/txr2-2026.0.6.436-Windows-x64.zip) | `770b99192c35040794ba506d45ba20df062b6d88488d5d257578c208f73e06a9` |
+| Linux x64 | [txr2-2026.0.6.436-Linux-x64.zip](downloads/txr2-2026.0.6.436-Linux-x64.zip) | `9930dbd5bac23abdbe80831c30972e7686bd45143919ca1834ccfabba13cdb7e` |
+| Android ARM64 | [txr2-2026.0.6.436-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.436-Android-arm64-v8a.apk) | `ef38ea39e52358315e08103647d3a076178ea48af66b8ecc1f056af59fe5ee8c` |
 
 ## This build
 
-- Fixed an Android replay bug that could show the car steering into a wall after a Quest win. New recordings keep steering and pedal inputs in sync when you lift your fingers or switch to a controller.
-- Existing recordings may still show the original drift.
+- Android wiper controls now keep held steering and throttle when a rival challenges you, so the battle starts with your input intact.
+- Fresh taps can still reject eligible challenges. Releasing a held wiper or dragging it does not reject a challenge.
 
 ## Getting started
 
