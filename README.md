@@ -173,20 +173,24 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.436**
+Version **2026.0.6.450**
 
-Built from `c829a8d1b909e8ee75259fffb92a246c0efe48b9`.
+Built from `84e3326ba1fc9734c02f88e9ff6de239362f283c`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.436-Windows-x64.zip](downloads/txr2-2026.0.6.436-Windows-x64.zip) | `770b99192c35040794ba506d45ba20df062b6d88488d5d257578c208f73e06a9` |
-| Linux x64 | [txr2-2026.0.6.436-Linux-x64.zip](downloads/txr2-2026.0.6.436-Linux-x64.zip) | `9930dbd5bac23abdbe80831c30972e7686bd45143919ca1834ccfabba13cdb7e` |
-| Android ARM64 | [txr2-2026.0.6.436-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.436-Android-arm64-v8a.apk) | `ef38ea39e52358315e08103647d3a076178ea48af66b8ecc1f056af59fe5ee8c` |
+| Windows x64 | [txr2-2026.0.6.450-Windows-x64.zip](downloads/txr2-2026.0.6.450-Windows-x64.zip) | `9538ddaf90d132571b846d07aa7dd87080eafc53e8af81121cb9900aadedef38` |
+| Linux x64 | [txr2-2026.0.6.450-Linux-x64.zip](downloads/txr2-2026.0.6.450-Linux-x64.zip) | `33f7dcca0c8f55972fd525cb0fd0c22076b164753642e1bf86785a212059f0bf` |
+| Android ARM64 | [txr2-2026.0.6.450-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.450-Android-arm64-v8a.apk) | `7de0b6cc6fbf0a4883169ce8be4cdb415f82417bc5ac90bcf06c0ff6496b4953` |
 
 ## This build
 
-- Android wiper controls now keep held steering and throttle when a rival challenges you, so the battle starts with your input intact.
-- Fresh taps can still reject eligible challenges. Releasing a held wiper or dragging it does not reject a challenge.
+- Save and replay timestamps display the system's local time while retaining UTC in files.
+- Android Options has persistent adjustment arrows, larger touch targets and saved replay access.
+- Desktop Options prompts to save changes when leaving; Android Lowest mirror validation is corrected.
+- Bonnet headlights and close reflections are corrected, and showroom headlight projections are removed.
+- Every visible profiled course rival can display its aura. Highest Android detail enables cinematic replay and intro effects.
+- Road lighting and reflections support the latest fine asphalt normals. Android startup recovery and GPU error diagnostics are improved.
 
 ## Getting started
 
