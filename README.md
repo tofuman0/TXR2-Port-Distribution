@@ -173,23 +173,20 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2027.0.7.460**
+Version **2027.0.7.462**
 
-Built from `798e0f63b73b24ba80860e4e007f354d6622c8b9`.
+Built from `2508717c9b20429aca300f21c490808fb9625bce`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2027.0.7.460-Windows-x64.zip](downloads/txr2-2027.0.7.460-Windows-x64.zip) | `2565a007adfd4c6d3bfc6dca8b3bfaedda21ac909e676b8d9f905738bd913e28` |
-| Linux x64 | [txr2-2027.0.7.460-Linux-x64.zip](downloads/txr2-2027.0.7.460-Linux-x64.zip) | `e8a6d80a88c5ff1c19cc3f76d0021d07ef394db362fbe4fdc5e10d5dd6511069` |
-| Android ARM64 | [txr2-2027.0.7.460-Android-arm64-v8a.apk](downloads/txr2-2027.0.7.460-Android-arm64-v8a.apk) | `792da818547dec952d227691127f5e98e405e4584a6734096bbf5fd2bf8c7545` |
+| Windows x64 | [txr2-2027.0.7.462-Windows-x64.zip](downloads/txr2-2027.0.7.462-Windows-x64.zip) | `37a2b1f114526f56622e7b93656cedbc7e6e63e47e37545a1be95d4b301554d2` |
+| Linux x64 | [txr2-2027.0.7.462-Linux-x64.zip](downloads/txr2-2027.0.7.462-Linux-x64.zip) | `9cbb2f794d5b72896ce27835e48a3a8d51e3ddc6178c1ca8c526dd9af073f9b5` |
+| Android ARM64 | [txr2-2027.0.7.462-Android-arm64-v8a.apk](downloads/txr2-2027.0.7.462-Android-arm64-v8a.apk) | `71dd866d1fa89a67cf48ea4ade614c39c588ac35325b2e72c586c95219c1b6bc` |
 
 ## This build
 
-- **0.7 — Quest complete:** a Windows player reported 100% Quest completion and all achievements, complementing the existing progression, ending and save/reload checks. Wider original-feature and cross-platform release qualification continues.
-- Controller shortcuts add rival warps and instant wins, including during battle countdowns.
-- Android adds touch cheat activation and a paused rival-warp menu, with centred text using the normal pause menu font and fixes for taps on options and OK/Back.
-- Android rear-light and licence-plate depth flicker fixes are included.
-- Dry asphalt uses a rougher, more diffuse reflection and lighting response.
+- Android Options adds **Show FPS** directly below Graphics, with an FPS-only display and an immediately saved On/Off choice.
+- Windows and Linux **F3** now cycles **detailed statistics -> FPS only -> off**, remembering the selected mode.
 
 ## Getting started
 
@@ -243,6 +240,12 @@ With cheats enabled:
 - **Tap an available warp option once:** activate it on release. The bottom **OK** and **Back** icons and labels are also tappable.
 
 Unavailable warps are greyed out. A warp resumes through the normal pause transition; Back returns to the ordinary pause menu. Moving the fingers or adding a fourth cancels the three-finger gesture.
+
+## FPS display
+
+**Android:** Options > Show FPS > ON (below Graphics). Shows FPS only and saves immediately.
+
+**Windows/Linux:** press F3 to cycle detailed statistics -> FPS only -> off. The selected mode is remembered.
 
 ## Command-line arguments
 
