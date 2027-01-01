@@ -173,24 +173,23 @@ Explore cars, rivals, courses, and game mechanics in the [TXR2 documentation](ht
 
 ## Downloads
 
-Version **2026.0.6.450**
+Version **2027.0.7.460**
 
-Built from `84e3326ba1fc9734c02f88e9ff6de239362f283c`.
+Built from `798e0f63b73b24ba80860e4e007f354d6622c8b9`.
 
 | Platform | Download | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [txr2-2026.0.6.450-Windows-x64.zip](downloads/txr2-2026.0.6.450-Windows-x64.zip) | `9538ddaf90d132571b846d07aa7dd87080eafc53e8af81121cb9900aadedef38` |
-| Linux x64 | [txr2-2026.0.6.450-Linux-x64.zip](downloads/txr2-2026.0.6.450-Linux-x64.zip) | `33f7dcca0c8f55972fd525cb0fd0c22076b164753642e1bf86785a212059f0bf` |
-| Android ARM64 | [txr2-2026.0.6.450-Android-arm64-v8a.apk](downloads/txr2-2026.0.6.450-Android-arm64-v8a.apk) | `7de0b6cc6fbf0a4883169ce8be4cdb415f82417bc5ac90bcf06c0ff6496b4953` |
+| Windows x64 | [txr2-2027.0.7.460-Windows-x64.zip](downloads/txr2-2027.0.7.460-Windows-x64.zip) | `2565a007adfd4c6d3bfc6dca8b3bfaedda21ac909e676b8d9f905738bd913e28` |
+| Linux x64 | [txr2-2027.0.7.460-Linux-x64.zip](downloads/txr2-2027.0.7.460-Linux-x64.zip) | `e8a6d80a88c5ff1c19cc3f76d0021d07ef394db362fbe4fdc5e10d5dd6511069` |
+| Android ARM64 | [txr2-2027.0.7.460-Android-arm64-v8a.apk](downloads/txr2-2027.0.7.460-Android-arm64-v8a.apk) | `792da818547dec952d227691127f5e98e405e4584a6734096bbf5fd2bf8c7545` |
 
 ## This build
 
-- Save and replay timestamps display the system's local time while retaining UTC in files.
-- Android Options has persistent adjustment arrows, larger touch targets and saved replay access.
-- Desktop Options prompts to save changes when leaving; Android Lowest mirror validation is corrected.
-- Bonnet headlights and close reflections are corrected, and showroom headlight projections are removed.
-- Every visible profiled course rival can display its aura. Highest Android detail enables cinematic replay and intro effects.
-- Road lighting and reflections support the latest fine asphalt normals. Android startup recovery and GPU error diagnostics are improved.
+- **0.7 — Quest complete:** a Windows player reported 100% Quest completion and all achievements, complementing the existing progression, ending and save/reload checks. Wider original-feature and cross-platform release qualification continues.
+- Controller shortcuts add rival warps and instant wins, including during battle countdowns.
+- Android adds touch cheat activation and a paused rival-warp menu, with centred text using the normal pause menu font and fixes for taps on options and OK/Back.
+- Android rear-light and licence-plate depth flicker fixes are included.
+- Dry asphalt uses a rougher, more diffuse reflection and lighting response.
 
 ## Getting started
 
@@ -208,6 +207,42 @@ Dreamcast release `T40211N V1.002`. The port runs without `1ST_READ.BIN` or `IP.
 Launch `txr2.exe` on Windows or `./txr2` on
 Linux. A Vulkan-capable graphics driver is required. Linux also requires the OpenSSL 3 runtime (`libcrypto.so.3`). To use a different folder,
 pass `--rom-dir <path>`.
+
+## Cheats
+
+### Enable a cheat save
+
+On Quest's **New Game / Load Game** screen:
+
+- **Controller:** hold both triggers while confirming **New Game**.
+- **Keyboard defaults:** hold **Q + E** and press **Space** to confirm **New Game**.
+- **Android touch:** hold **three fingers for 0.5 seconds** to toggle cheat mode, then choose **New Game**. The red border shows it is enabled; repeat the hold to turn it off.
+
+Loading an existing save retains its saved cheat state. This gesture applies to a new game. **Cheat-enabled saves cannot unlock achievements.** Cheat use is recorded in the run/save history.
+
+### Keyboard and controller
+
+Keyboard controls below use the defaults. Controllers work on Windows, Linux and Android. **R3** is the right-stick click; **RB/LB** are the right/left shoulders (R1/L1 on PlayStation controllers).
+
+| Action | Keyboard | Controller |
+| --- | --- | --- |
+| Warp behind a rival | **3** | Hold **R3 + RB**, then press **D-pad Left** |
+| Warp ahead of a rival | **4** | Hold **R3 + RB**, then press **D-pad Right** |
+| Instant win in a battle or countdown | **F7** | Hold **R3 + RB**, then press **LB** |
+| Hyperspeed forwards | Hold **1** | Hold **L3** |
+| Hyperspeed against traffic | Hold **2** | Hold **R3** |
+
+Release the chord buttons before using their ordinary actions again. Rival warps require Quest cruising, an eligible rival and safe placement; they are unavailable during a battle. Instant win applies to Quest and Quick Race battles. For command-line testing, `--cheats-enabled` enables cheats for the current run.
+
+### Android touch
+
+With cheats enabled:
+
+- **Quick three-finger tap:** instant win during a battle or its countdown.
+- **Three-finger hold for 0.5 seconds while driving:** pause and open **Rival warp**.
+- **Tap an available warp option once:** activate it on release. The bottom **OK** and **Back** icons and labels are also tappable.
+
+Unavailable warps are greyed out. A warp resumes through the normal pause transition; Back returns to the ordinary pause menu. Moving the fingers or adding a fourth cancels the three-finger gesture.
 
 ## Command-line arguments
 
@@ -233,9 +268,6 @@ pass `--rom-dir <path>`.
 | `--startup-capture-dir <path>`, `--startup-report-dir <path>` | Set startup test capture and report folders. |
 | `--startup-test-delay-ms <N>`, `--startup-test-quit-ms <N>` | Delay startup preparation or quit after a test interval. |
 | `--play`, `--preview-quest-course` | Compatibility flags. Both allow normal startup. |
-
-In Quick Race or Quest, press F7 during GO to use instant win with cheats enabled.
-Using it marks the run as cheated.
 
 In Graphics Test, F10 toggles the fixed Genki reflection target in the
 adjacent lane. The target starts hidden.
